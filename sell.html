@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出品する — FiguReal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><span class="logo-icon">◆</span><span class="logo-text">Figu<span class="logo-accent">Real</span></span></a>
+            <div class="nav-links"><a href="index.html#how-it-works" class="nav-link">仕組み</a><a href="index.html#auctions" class="nav-link">オークション</a><a href="sell.html" class="nav-link">出品する</a><a href="dashboard.html" class="nav-link">マイページ</a></div>
+            <div class="nav-actions"><button class="btn btn-ghost" id="loginBtn">ログイン</button><button class="btn btn-primary" id="signupBtn">無料登録</button></div>
+        </div>
+    </nav>
+
+    <main class="page-main">
+        <div class="page-container">
+            <div class="page-header">
+                <a href="index.html" class="back-link">← トップに戻る</a>
+                <h1 class="page-title">フィギュアを<span class="gradient-text">出品する</span></h1>
+                <p class="page-subtitle">写真をアップロードして情報を入力するだけ。AIが事前スクリーニングを行います。</p>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="sell-progress">
+                <div class="sell-progress-step active" data-sell-step="1"><div class="progress-step-num">1</div><span>写真</span></div>
+                <div class="sell-progress-line active"></div>
+                <div class="sell-progress-step" data-sell-step="2"><div class="progress-step-num">2</div><span>商品情報</span></div>
+                <div class="sell-progress-line"></div>
+                <div class="sell-progress-step" data-sell-step="3"><div class="progress-step-num">3</div><span>価格設定</span></div>
+                <div class="sell-progress-line"></div>
+                <div class="sell-progress-step" data-sell-step="4"><div class="progress-step-num">4</div><span>確認・出品</span></div>
+            </div>
+
+            <!-- Step 1: Photos -->
+            <div class="sell-step-panel active" data-step-panel="1">
+                <div class="sell-card">
+                    <h2>📷 商品写真をアップロード</h2>
+                    <p class="sell-card-desc">最大8枚まで。正面・背面・側面・箱（あれば）の写真を推奨します。</p>
+                    <div class="photo-upload-area" id="photoUploadArea">
+                        <div class="photo-drop-zone" id="photoDropZone">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="4" y="8" width="40" height="32" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="20" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 32l10-8 8 6 12-10 10 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <p>ここに画像をドロップ<br>または <span class="upload-link">ファイルを選択</span></p>
+                            <input type="file" id="photoInput" multiple accept="image/*" hidden>
+                        </div>
+                        <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+                    </div>
+                    <div class="ai-prescreening" id="aiPrescreening" style="display:none">
+                        <div class="ai-screen-header">
+                            <div class="ai-screen-icon">🤖</div>
+                            <div>
+                                <h3>AI事前スクリーニング</h3>
+                                <p>アップロードされた写真をAIが分析中...</p>
+                            </div>
+                        </div>
+                        <div class="ai-screen-progress">
+                            <div class="ai-progress-bar"><div class="ai-progress-fill" id="aiProgressFill"></div></div>
+                            <span id="aiProgressText">分析中...</span>
+                        </div>
+                        <div class="ai-screen-result" id="aiScreenResult" style="display:none">
+                            <div class="ai-result-pass">
+                                <span class="ai-result-icon">✅</span>
+                                <div>
+                                    <h4>事前判定：正規品の可能性が高い</h4>
+                                    <p>造形パターン・塗装品質に問題は検出されませんでした。出品を続行できます。</p>
+                                </div>
+                            </div>
+                            <div class="ai-confidence">
+                                <div class="confidence-bar"><div class="confidence-fill" style="width:94%"></div></div>
+                                <span>信頼度: 94%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Product Info -->
+            <div class="sell-step-panel" data-step-panel="2">
+                <div class="sell-card">
+                    <h2>📋 商品情報</h2>
+                    <div class="sell-form">
+                        <div class="form-group"><label>商品名 <span class="required">*</span></label><input type="text" class="form-input" id="itemName" placeholder="例: S.H.Figuarts 孫悟空 身勝手の極意"></div>
+                        <div class="form-row">
+                            <div class="form-group"><label>カテゴリ <span class="required">*</span></label>
+                                <select class="form-input" id="itemCategory">
+                                    <option value="">選択してください</option>
+                                    <option value="scale">スケールフィギュア</option>
+                                    <option value="nendo">ねんどろいど</option>
+                                    <option value="figma">figma</option>
+                                    <option value="prize">プライズ</option>
+                                    <option value="metal">METAL BUILD</option>
+                                    <option value="other">その他</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>作品名 <span class="required">*</span></label><input type="text" class="form-input" id="itemSeries" placeholder="例: ドラゴンボール超"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>メーカー</label><input type="text" class="form-input" id="itemMaker" placeholder="例: BANDAI SPIRITS"></div>
+                            <div class="form-group"><label>発売年</label><input type="number" class="form-input" id="itemYear" placeholder="例: 2024"></div>
+                        </div>
+                        <div class="form-group"><label>状態 <span class="required">*</span></label>
+                            <div class="condition-selector">
+                                <button class="condition-btn" data-condition="mint">🌟 未開封</button>
+                                <button class="condition-btn" data-condition="nearmint">✨ 美品（開封済み）</button>
+                                <button class="condition-btn" data-condition="good">👍 良好</button>
+                                <button class="condition-btn" data-condition="fair">📦 やや傷あり</button>
+                            </div>
+                        </div>
+                        <div class="form-group"><label>商品説明</label><textarea class="form-input form-textarea" id="itemDescription" placeholder="付属品の有無、目立つ傷や汚れがあれば記載してください。" rows="4"></textarea></div>
+                        <div class="form-group">
+                            <label>FiguBox サイズ <span class="required">*</span></label>
+                            <div class="figubox-size-selector">
+                                <div class="size-option" data-size="S"><div class="size-icon">📦</div><div class="size-label">S</div><div class="size-dim">~15cm</div></div>
+                                <div class="size-option active" data-size="M"><div class="size-icon">📦</div><div class="size-label">M</div><div class="size-dim">15~25cm</div></div>
+                                <div class="size-option" data-size="L"><div class="size-icon">📦</div><div class="size-label">L</div><div class="size-dim">25cm~</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Pricing -->
+            <div class="sell-step-panel" data-step-panel="3">
+                <div class="sell-card">
+                    <h2>💰 価格設定</h2>
+                    <div class="sell-form">
+                        <div class="form-group"><label>出品方式</label>
+                            <div class="listing-type-selector">
+                                <button class="listing-type-btn active" data-listing="auction">🏷️ オークション</button>
+                                <button class="listing-type-btn" data-listing="fixed">💲 即決価格</button>
+                            </div>
+                        </div>
+                        <div class="form-group" id="startPriceGroup"><label>開始価格 <span class="required">*</span></label><input type="text" class="form-input" id="startPrice" placeholder="¥1,000"></div>
+                        <div class="form-group" id="fixedPriceGroup" style="display:none"><label>即決価格 <span class="required">*</span></label><input type="text" class="form-input" id="fixedPrice" placeholder="¥10,000"></div>
+                        <div class="form-group"><label>オークション期間</label>
+                            <select class="form-input" id="auctionDuration">
+                                <option value="3">3日間</option>
+                                <option value="5">5日間</option>
+                                <option value="7" selected>7日間</option>
+                                <option value="14">14日間</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>鑑定方式</label>
+                            <div class="auth-type-selector">
+                                <div class="auth-type-option active" data-auth-type="pre"><div class="auth-type-badge">標準</div><h4>鑑定前オークション</h4><p>オークション終了後に鑑定センターへ発送</p></div>
+                                <div class="auth-type-option" data-auth-type="post"><div class="auth-type-badge premium">プレミアム</div><h4>鑑定後オークション</h4><p>先に鑑定・グレーディングを行い、鑑定済みでオークション開始</p></div>
+                            </div>
+                        </div>
+                        <div class="price-estimate">
+                            <h4>💡 予想手取り額</h4>
+                            <div class="estimate-breakdown">
+                                <div class="estimate-row"><span>想定落札価格</span><span id="estPrice">¥10,000</span></div>
+                                <div class="estimate-row"><span>取引手数料 (8%)</span><span id="estFee">-¥800</span></div>
+                                <div class="estimate-row"><span>鑑定手数料</span><span id="estAuthFee">-¥500</span></div>
+                                <div class="estimate-row total"><span>予想手取り額</span><span id="estTotal">¥8,700</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Confirm -->
+            <div class="sell-step-panel" data-step-panel="4">
+                <div class="sell-card">
+                    <h2>✅ 出品内容の確認</h2>
+                    <div class="confirm-summary" id="confirmSummary">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div class="confirm-agreement">
+                        <label class="checkbox-label"><input type="checkbox" id="agreeTerms"><span class="checkmark"></span><span>出品規約に同意します。鑑定で偽物と判定された場合、ペナルティが科されることを理解しています。</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="sell-nav">
+                <button class="btn btn-outline btn-lg" id="sellPrevBtn" style="visibility:hidden">← 戻る</button>
+                <button class="btn btn-primary btn-lg" id="sellNextBtn">次へ →</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="sellSuccessModal">
+        <div class="modal">
+            <div class="modal-content" style="padding:48px;text-align:center">
+                <div style="font-size:4rem;margin-bottom:16px">🎉</div>
+                <h2 style="margin-bottom:12px">出品が完了しました！</h2>
+                <p style="color:var(--text-secondary);margin-bottom:8px">FiguBoxは1-2営業日で発送されます。</p>
+                <p style="color:var(--text-secondary);margin-bottom:32px">追跡番号: <strong style="color:var(--accent)">FR-2026-04825</strong></p>
+                <div class="sell-success-steps">
+                    <div class="success-step"><span class="success-step-num">1</span><span>FiguBoxが届く</span></div>
+                    <div class="success-step"><span class="success-step-num">2</span><span>フィギュアを入れて発送</span></div>
+                    <div class="success-step"><span class="success-step-num">3</span><span>鑑定 → 買い手へお届け</span></div>
+                </div>
+                <div style="display:flex;gap:12px;justify-content:center;margin-top:32px">
+                    <a href="dashboard.html" class="btn btn-primary btn-lg">マイページへ</a>
+                    <a href="index.html" class="btn btn-outline btn-lg">トップへ戻る</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="app.js"></script>
+</body>
+</html>

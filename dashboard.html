@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイページ — FiguReal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar scrolled"><div class="nav-container"><a href="index.html" class="nav-logo"><span class="logo-icon">◆</span><span class="logo-text">Figu<span class="logo-accent">Real</span></span></a><div class="nav-links"><a href="index.html#auctions" class="nav-link">オークション</a><a href="sell.html" class="nav-link">出品する</a><a href="dashboard.html" class="nav-link">マイページ</a></div><div class="nav-actions"><div class="user-menu"><div class="user-avatar">田中</div><span class="user-name">collector_tanaka</span></div></div></div></nav>
+
+    <main class="page-main">
+        <div class="page-container">
+            <div class="dash-header">
+                <div class="dash-user-info"><div class="dash-avatar">田中</div><div><h1>collector_tanaka</h1><p>プレミアム会員 ・ 登録日: 2025.08.15</p></div></div>
+                <a href="sell.html" class="btn btn-primary btn-lg">＋ 新規出品</a>
+            </div>
+
+            <!-- Stats -->
+            <div class="dash-stats">
+                <div class="dash-stat-card"><div class="dash-stat-icon">💰</div><div class="dash-stat-value">¥187,400</div><div class="dash-stat-label">今月の売上</div><div class="dash-stat-change positive">↑ 23%</div></div>
+                <div class="dash-stat-card"><div class="dash-stat-icon">📦</div><div class="dash-stat-value">12</div><div class="dash-stat-label">出品中</div><div class="dash-stat-change">アクティブ</div></div>
+                <div class="dash-stat-card"><div class="dash-stat-icon">✅</div><div class="dash-stat-value">98%</div><div class="dash-stat-label">鑑定合格率</div><div class="dash-stat-change positive">優秀</div></div>
+                <div class="dash-stat-card"><div class="dash-stat-icon">⭐</div><div class="dash-stat-value">4.9</div><div class="dash-stat-label">評価</div><div class="dash-stat-change">47件のレビュー</div></div>
+            </div>
+
+            <!-- Dashboard Tabs -->
+            <div class="dash-tabs">
+                <button class="dash-tab active" data-dashtab="selling">📦 出品管理</button>
+                <button class="dash-tab" data-dashtab="buying">🛒 購入履歴</button>
+                <button class="dash-tab" data-dashtab="watchlist">❤️ ウォッチリスト</button>
+            </div>
+
+            <!-- Selling Tab -->
+            <div class="dash-panel active" data-dash-panel="selling">
+                <div class="dash-listing-list">
+                    <div class="dash-listing">
+                        <img src="images/fig-goku.png" alt="" class="dash-listing-img">
+                        <div class="dash-listing-info"><h4>S.H.Figuarts 孫悟空 身勝手の極意</h4><p>グレード: SS ・ 入札: 23件 ・ 現在価格: ¥12,500</p></div>
+                        <div class="dash-listing-status status-active">オークション中</div>
+                        <div class="dash-listing-countdown">残り 2時間</div>
+                    </div>
+                    <div class="dash-listing">
+                        <img src="images/fig-miku.png" alt="" class="dash-listing-img">
+                        <div class="dash-listing-info"><h4>ねんどろいど 初音ミク V4X</h4><p>グレード: S ・ 入札: 15件 ・ 現在価格: ¥4,800</p></div>
+                        <div class="dash-listing-status status-active">オークション中</div>
+                        <div class="dash-listing-countdown">残り 8時間</div>
+                    </div>
+                    <div class="dash-listing">
+                        <img src="images/fig-link.png" alt="" class="dash-listing-img">
+                        <div class="dash-listing-info"><h4>figma リンク トワイライトプリンセス</h4><p>グレード: S ・ 鑑定中 (Stage 2/3)</p></div>
+                        <div class="dash-listing-status status-grading">鑑定中</div>
+                        <div class="dash-listing-countdown">66%完了</div>
+                    </div>
+                    <div class="dash-listing">
+                        <img src="images/fig-saber.png" alt="" class="dash-listing-img">
+                        <div class="dash-listing-info"><h4>ALTER 1/7 セイバー オルタ</h4><p>FiguBox配送待ち</p></div>
+                        <div class="dash-listing-status status-pending">FiguBox待ち</div>
+                        <div class="dash-listing-countdown">到着予定: 4/27</div>
+                    </div>
+                    <div class="dash-listing completed">
+                        <img src="images/fig-gundam.png" alt="" class="dash-listing-img">
+                        <div class="dash-listing-info"><h4>METAL BUILD フリーダムガンダム</h4><p>売上: ¥32,000 ・ 入金済み</p></div>
+                        <div class="dash-listing-status status-completed">取引完了</div>
+                        <div class="dash-listing-countdown">4/18 完了</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buying Tab -->
+            <div class="dash-panel" data-dash-panel="buying">
+                <div class="dash-listing-list">
+                    <div class="dash-listing">
+                        <img src="images/fig-zerotwo.png" alt="" class="dash-listing-img">
+                        <div class="dash-listing-info"><h4>POP UP PARADE ゼロツー</h4><p>落札価格: ¥3,200 ・ グレード: A</p></div>
+                        <div class="dash-listing-status status-grading">鑑定中</div>
+                        <div class="dash-listing-countdown">到着予定: 4/30</div>
+                    </div>
+                    <div class="dash-listing completed">
+                        <img src="images/fig-luffy.png" alt="" class="dash-listing-img">
+                        <div class="dash-listing-info"><h4>一番くじ ワンピース ルフィ ギア5</h4><p>購入価格: ¥5,500 ・ グレード: A ・ 鑑定証明書付き</p></div>
+                        <div class="dash-listing-status status-completed">受取完了</div>
+                        <div class="dash-listing-countdown">4/15 受取</div>
+                    </div>
+                    <div class="dash-listing completed">
+                        <img src="images/fig-tanjiro.png" alt="" class="dash-listing-img">
+                        <div class="dash-listing-info"><h4>ねんどろいど 竈門炭治郎</h4><p>購入価格: ¥3,600 ・ グレード: S ・ 鑑定証明書付き</p></div>
+                        <div class="dash-listing-status status-completed">受取完了</div>
+                        <div class="dash-listing-countdown">4/10 受取</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Watchlist Tab -->
+            <div class="dash-panel" data-dash-panel="watchlist">
+                <div class="dash-listing-list">
+                    <div class="dash-listing">
+                        <img src="images/fig-gundam.png" alt="" class="dash-listing-img">
+                        <div class="dash-listing-info"><h4>METAL BUILD ストライクフリーダム</h4><p>現在価格: ¥35,000 ・ 入札: 31件 ・ グレード: SS</p></div>
+                        <div class="dash-listing-status status-active">オークション中</div>
+                        <div class="dash-listing-countdown">残り 12時間</div>
+                    </div>
+                    <div class="dash-listing">
+                        <img src="images/fig-miku.png" alt="" class="dash-listing-img">
+                        <div class="dash-listing-info"><h4>ねんどろいど 雪ミク 2026</h4><p>現在価格: ¥6,200 ・ 入札: 9件 ・ グレード: SS</p></div>
+                        <div class="dash-listing-status status-active">オークション中</div>
+                        <div class="dash-listing-countdown">残り 3日</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="app.js"></script>
+</body>
+</html>

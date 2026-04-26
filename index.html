@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FiguReal — すべてのフィギュアに、本物の証明を。</title>
+    <meta name="description" content="鑑定付きフィギュア専門オークション。100%本物保証、プロ梱包、グレーディングで安心のフィギュア取引を。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">Figu<span class="logo-accent">Real</span></span>
+            </a>
+            <div class="nav-search" id="navSearch">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <input type="text" placeholder="フィギュアを検索..." id="searchInput" autocomplete="off">
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#how-it-works" class="nav-link">仕組み</a>
+                <a href="#auctions" class="nav-link">オークション</a>
+                <a href="#grading" class="nav-link">グレーディング</a>
+                <a href="sell.html" class="nav-link">出品する</a>
+                <a href="#pricing" class="nav-link">料金</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-ghost" id="loginBtn">ログイン</button>
+                <button class="btn btn-primary" id="signupBtn">無料登録</button>
+                <button class="nav-hamburger" id="hamburger" aria-label="メニュー">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-effects">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+            <div class="hero-grid"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    鑑定付きオークション — 日本発
+                </div>
+                <h1 class="hero-title">
+                    すべてのフィギュアに、<br>
+                    <span class="hero-gradient-text">本物の証明を。</span>
+                </h1>
+                <p class="hero-description">
+                    専門鑑定士とAIによる真贋判定、5段階グレーディング、プロ梱包。<br>
+                    海賊版ゼロ、破損ゼロ。売り手も買い手も安心の新しいオークション体験。
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" id="heroStartBtn">
+                        <span>今すぐ始める</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="btn btn-outline btn-lg" id="heroLearnBtn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><polygon points="8.5,7 13,10 8.5,13" fill="currentColor"/></svg>
+                        <span>仕組みを見る</span>
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-target="24580">0</span>
+                        <span class="hero-stat-label">鑑定済みアイテム</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-target="99.7" data-decimal="1">0</span>
+                        <span class="hero-stat-unit">%</span>
+                        <span class="hero-stat-label">鑑定精度</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-target="12800">0</span>
+                        <span class="hero-stat-label">アクティブユーザー</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card-stack">
+                    <div class="hero-float-card card-back">
+                        <div class="float-card-grade grade-a">A</div>
+                        <div class="float-card-img placeholder-fig fig-2"></div>
+                        <div class="float-card-info">
+                            <span class="float-card-name">ねんどろいど 初音ミク</span>
+                            <span class="float-card-price">¥4,800</span>
+                        </div>
+                    </div>
+                    <div class="hero-float-card card-mid">
+                        <div class="float-card-grade grade-s">S</div>
+                        <div class="float-card-img placeholder-fig fig-3"></div>
+                        <div class="float-card-info">
+                            <span class="float-card-name">figma リンク</span>
+                            <span class="float-card-price">¥7,200</span>
+                        </div>
+                    </div>
+                    <div class="hero-float-card card-front">
+                        <div class="float-card-badge">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.76 3.57 3.94.57-2.85 2.78.67 3.93L7 10.27l-3.52 1.58.67-3.93L1.3 5.14l3.94-.57L7 1z" fill="currentColor"/></svg>
+                            鑑定済み
+                        </div>
+                        <div class="float-card-grade grade-ss">SS</div>
+                        <div class="float-card-img placeholder-fig fig-1"></div>
+                        <div class="float-card-info">
+                            <span class="float-card-name">S.H.Figuarts 孫悟空</span>
+                            <span class="float-card-price">¥12,500</span>
+                        </div>
+                        <div class="float-card-cert">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.41 2.86 3.15.46-2.28 2.22.54 3.14L8 8.27 5.18 9.68l.54-3.14L3.44 4.32l3.15-.46L8 1z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+                            FiguReal 鑑定証明 #FR-2026-04821
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TRUST BANNER ===== -->
+    <section class="trust-banner">
+        <div class="trust-container">
+            <div class="trust-item">
+                <div class="trust-icon">🛡️</div>
+                <span>100% 本物保証</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">📦</div>
+                <span>プロ梱包で破損ゼロ</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🔍</div>
+                <span>AI + 専門家 二重鑑定</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">💰</div>
+                <span>全額返金保証</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🔒</div>
+                <span>匿名配送対応</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section how-it-works" id="how-it-works">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">How it works</span>
+                <h2 class="section-title">シンプルな3ステップで、<br><span class="gradient-text">安心の取引を実現</span></h2>
+                <p class="section-subtitle">売り手は箱に入れて送るだけ。あとはFiguRealが全てを担当します。</p>
+            </div>
+            <div class="flow-tabs">
+                <button class="flow-tab active" data-tab="seller">売り手の流れ</button>
+                <button class="flow-tab" data-tab="buyer">買い手の流れ</button>
+            </div>
+            <div class="flow-content" id="flowContent">
+                <!-- Seller Flow -->
+                <div class="flow-panel active" data-panel="seller">
+                    <div class="flow-steps">
+                        <div class="flow-step" data-step="1">
+                            <div class="flow-step-icon">
+                                <div class="step-number">1</div>
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="8" y="6" width="32" height="36" rx="4" stroke="currentColor" stroke-width="2"/><path d="M16 16h16M16 22h16M16 28h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="36" cy="36" r="8" fill="var(--accent)" stroke="var(--bg-primary)" stroke-width="2"/><path d="M33 36h6M36 33v6" stroke="var(--bg-primary)" stroke-width="2" stroke-linecap="round"/></svg>
+                            </div>
+                            <div class="flow-step-content">
+                                <h3>出品登録</h3>
+                                <p>スマホで写真を撮って商品情報を入力。AIが事前スクリーニングを行い、出品ページを自動生成します。</p>
+                                <div class="flow-step-time">⏱ 約3分</div>
+                            </div>
+                        </div>
+                        <div class="flow-connector">
+                            <div class="connector-line"></div>
+                            <div class="connector-dot"></div>
+                        </div>
+                        <div class="flow-step" data-step="2">
+                            <div class="flow-step-icon">
+                                <div class="step-number">2</div>
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M6 18l18-12 18 12v20a2 2 0 01-2 2H8a2 2 0 01-2-2V18z" stroke="currentColor" stroke-width="2"/><path d="M18 40V26h12v14" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="20" height="8" rx="2" fill="var(--accent)" opacity="0.2" stroke="var(--accent)" stroke-width="1"/><text x="24" y="20" text-anchor="middle" fill="var(--accent)" font-size="6" font-weight="bold">FiguBox</text></svg>
+                            </div>
+                            <div class="flow-step-content">
+                                <h3>FiguBoxで発送</h3>
+                                <p>無料の専用キットが届きます。フィギュアを入れて蓋を閉めるだけ。着払い伝票付きでコンビニに持ち込むだけ。</p>
+                                <div class="flow-step-time">⏱ 約5分</div>
+                            </div>
+                        </div>
+                        <div class="flow-connector">
+                            <div class="connector-line"></div>
+                            <div class="connector-dot"></div>
+                        </div>
+                        <div class="flow-step" data-step="3">
+                            <div class="flow-step-icon">
+                                <div class="step-number">3</div>
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="2"/><path d="M16 24l5 5 11-11" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="flow-step-content">
+                                <h3>あとはおまかせ</h3>
+                                <p>鑑定→グレーディング→プロ梱包→買い手へ発送。全てFiguRealが対応。売上は鑑定完了後に自動入金。</p>
+                                <div class="flow-step-time">👛 売上は最短3日で入金</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Buyer Flow -->
+                <div class="flow-panel" data-panel="buyer">
+                    <div class="flow-steps">
+                        <div class="flow-step" data-step="1">
+                            <div class="flow-step-icon">
+                                <div class="step-number">1</div>
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="2"/><path d="M29 29l10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M15 20h10M20 15v10" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>
+                            </div>
+                            <div class="flow-step-content">
+                                <h3>探して入札</h3>
+                                <p>鑑定済みアイテムをグレード別に検索。360度写真と詳細レポートで状態を確認し、安心して入札できます。</p>
+                                <div class="flow-step-time">🔍 グレード・ジャンル・価格で絞り込み</div>
+                            </div>
+                        </div>
+                        <div class="flow-connector">
+                            <div class="connector-line"></div>
+                            <div class="connector-dot"></div>
+                        </div>
+                        <div class="flow-step" data-step="2">
+                            <div class="flow-step-icon">
+                                <div class="step-number">2</div>
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="6" y="12" width="36" height="24" rx="4" stroke="currentColor" stroke-width="2"/><path d="M6 20h36" stroke="currentColor" stroke-width="2"/><rect x="10" y="28" width="16" height="4" rx="1" fill="var(--accent)" opacity="0.3"/><rect x="32" y="28" width="6" height="4" rx="1" fill="var(--accent)" opacity="0.3"/></svg>
+                            </div>
+                            <div class="flow-step-content">
+                                <h3>安心の決済</h3>
+                                <p>落札後、代金はFiguRealが一時預かり（エスクロー）。鑑定合格後に売り手へ支払われるので、偽物リスクはゼロ。</p>
+                                <div class="flow-step-time">🛡️ 100%本物保証 + 全額返金保証</div>
+                            </div>
+                        </div>
+                        <div class="flow-connector">
+                            <div class="connector-line"></div>
+                            <div class="connector-dot"></div>
+                        </div>
+                        <div class="flow-step" data-step="3">
+                            <div class="flow-step-icon">
+                                <div class="step-number">3</div>
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M8 36l6-10 8 6 8-14 10 8" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="10" width="36" height="28" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="38" cy="16" r="4" fill="var(--accent)" opacity="0.3"/></svg>
+                            </div>
+                            <div class="flow-step-content">
+                                <h3>鑑定証明書付きで届く</h3>
+                                <p>プロが丁寧に梱包し、NFC付き鑑定証明書と一緒にお届け。到着後48時間の異議申立て期間も。</p>
+                                <div class="flow-step-time">📜 デジタル証明書もアプリで確認可能</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AUCTION LISTINGS ===== -->
+    <section class="section auctions" id="auctions">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Live Auctions</span>
+                <h2 class="section-title">注目の<span class="gradient-text">鑑定済みオークション</span></h2>
+                <p class="section-subtitle">すべてのアイテムは専門鑑定士による真贋判定済み。安心して入札できます。</p>
+            </div>
+            <div class="auction-toolbar">
+                <div class="auction-filters">
+                    <button class="filter-btn active" data-filter="all">すべて</button>
+                    <button class="filter-btn" data-filter="scale">スケールフィギュア</button>
+                    <button class="filter-btn" data-filter="nendo">ねんどろいど</button>
+                    <button class="filter-btn" data-filter="figma">figma</button>
+                    <button class="filter-btn" data-filter="prize">プライズ</button>
+                </div>
+                <div class="auction-sort">
+                    <select id="auctionSort">
+                        <option value="ending">終了間近</option>
+                        <option value="price-asc">価格が安い順</option>
+                        <option value="price-desc">価格が高い順</option>
+                        <option value="bids">入札数が多い順</option>
+                    </select>
+                </div>
+            </div>
+            <div class="auction-grid" id="auctionGrid">
+                <!-- Cards injected by JS -->
+            </div>
+            <div class="auction-cta">
+                <button class="btn btn-outline btn-lg" id="viewAllBtn">すべてのオークションを見る →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AUTHENTICATION PROCESS ===== -->
+    <section class="section auth-process" id="grading">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Authentication</span>
+                <h2 class="section-title">業界最高水準の<br><span class="gradient-text">三段階鑑定プロセス</span></h2>
+                <p class="section-subtitle">AI解析 × 専門家の目 × 精密グレーディング。3つの壁で偽物を100%ブロック。</p>
+            </div>
+            <div class="auth-stages">
+                <div class="auth-stage" data-stage="1">
+                    <div class="auth-stage-header">
+                        <div class="auth-stage-number">Stage 1</div>
+                        <h3>AI鑑定</h3>
+                    </div>
+                    <div class="auth-stage-visual">
+                        <div class="ai-scan-animation">
+                            <div class="scan-target"></div>
+                            <div class="scan-line"></div>
+                            <div class="scan-points">
+                                <div class="scan-point" style="top:20%;left:30%"><span>造形パターン照合</span></div>
+                                <div class="scan-point" style="top:50%;left:70%"><span>塗装品質スコア</span></div>
+                                <div class="scan-point" style="top:75%;left:40%"><span>素材分析</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="auth-stage-details">
+                        <div class="auth-detail-item">
+                            <span class="detail-icon">🤖</span>
+                            <span>独自AIモデルによる画像解析</span>
+                        </div>
+                        <div class="auth-detail-item">
+                            <span class="detail-icon">📊</span>
+                            <span>10万件以上の鑑定データで学習</span>
+                        </div>
+                        <div class="auth-detail-item">
+                            <span class="detail-icon">⚡</span>
+                            <span>判定時間わずか30秒</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="auth-stage-connector">
+                    <div class="auth-connector-line"></div>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0l-4-4m4 4l-4 4" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="auth-stage" data-stage="2">
+                    <div class="auth-stage-header">
+                        <div class="auth-stage-number">Stage 2</div>
+                        <h3>専門家鑑定</h3>
+                    </div>
+                    <div class="auth-stage-visual">
+                        <div class="expert-check-list">
+                            <div class="check-item checked">
+                                <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                                <span>素材・重量チェック</span>
+                            </div>
+                            <div class="check-item checked">
+                                <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                                <span>刻印・ロット番号確認</span>
+                            </div>
+                            <div class="check-item checked">
+                                <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                                <span>パッケージ真贋判定</span>
+                            </div>
+                            <div class="check-item checking">
+                                <div class="check-box"><div class="check-spinner"></div></div>
+                                <span>塗装品質の確認</span>
+                            </div>
+                            <div class="check-item">
+                                <div class="check-box"></div>
+                                <span>付属品の照合</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="auth-stage-details">
+                        <div class="auth-detail-item">
+                            <span class="detail-icon">👨‍🔬</span>
+                            <span>業界経験10年以上の専門家</span>
+                        </div>
+                        <div class="auth-detail-item">
+                            <span class="detail-icon">🔬</span>
+                            <span>専用機器による精密検査</span>
+                        </div>
+                        <div class="auth-detail-item">
+                            <span class="detail-icon">✅</span>
+                            <span>ダブルチェック体制</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="auth-stage-connector">
+                    <div class="auth-connector-line"></div>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0l-4-4m4 4l-4 4" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="auth-stage" data-stage="3">
+                    <div class="auth-stage-header">
+                        <div class="auth-stage-number">Stage 3</div>
+                        <h3>グレーディング</h3>
+                    </div>
+                    <div class="auth-stage-visual">
+                        <div class="grade-showcase">
+                            <div class="grade-card active" data-grade="SS">
+                                <div class="grade-label">SS</div>
+                                <div class="grade-name">Mint</div>
+                                <div class="grade-desc">未開封・完品</div>
+                            </div>
+                            <div class="grade-card" data-grade="S">
+                                <div class="grade-label">S</div>
+                                <div class="grade-name">Near Mint</div>
+                                <div class="grade-desc">美品・付属品完備</div>
+                            </div>
+                            <div class="grade-card" data-grade="A">
+                                <div class="grade-label">A</div>
+                                <div class="grade-name">Excellent</div>
+                                <div class="grade-desc">微細な使用感</div>
+                            </div>
+                            <div class="grade-card" data-grade="B">
+                                <div class="grade-label">B</div>
+                                <div class="grade-name">Good</div>
+                                <div class="grade-desc">軽微な傷あり</div>
+                            </div>
+                            <div class="grade-card" data-grade="C">
+                                <div class="grade-label">C</div>
+                                <div class="grade-name">Fair</div>
+                                <div class="grade-desc">目に見える傷</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="auth-stage-details">
+                        <div class="auth-detail-item">
+                            <span class="detail-icon">📷</span>
+                            <span>360度高解像度撮影</span>
+                        </div>
+                        <div class="auth-detail-item">
+                            <span class="detail-icon">📋</span>
+                            <span>詳細な鑑定レポート</span>
+                        </div>
+                        <div class="auth-detail-item">
+                            <span class="detail-icon">💳</span>
+                            <span>NFC付き鑑定証明書</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FIGUBOX SECTION ===== -->
+    <section class="section figubox-section" id="sell">
+        <div class="section-container">
+            <div class="figubox-layout">
+                <div class="figubox-info">
+                    <span class="section-tag">For Sellers</span>
+                    <h2 class="section-title">売り手の手間を<br><span class="gradient-text">限りなくゼロに。</span></h2>
+                    <p class="figubox-desc">FiguBoxは緩衝材一体型の専用発送キット。着払い伝票付きで、フィギュアを入れて蓋を閉めるだけ。</p>
+                    <div class="figubox-features">
+                        <div class="figubox-feature">
+                            <div class="figubox-feature-icon">📦</div>
+                            <div>
+                                <h4>専用キット無料配送</h4>
+                                <p>出品確定後、FiguBoxが自宅に届きます。費用は一切かかりません。</p>
+                            </div>
+                        </div>
+                        <div class="figubox-feature">
+                            <div class="figubox-feature-icon">🏪</div>
+                            <div>
+                                <h4>コンビニ持込OK</h4>
+                                <p>着払い伝票付き。最寄りのコンビニに持ち込むだけで発送完了。</p>
+                            </div>
+                        </div>
+                        <div class="figubox-feature">
+                            <div class="figubox-feature-icon">🛡️</div>
+                            <div>
+                                <h4>トラブル対応不要</h4>
+                                <p>鑑定レポートが商品の状態を客観的に証明。買い手との直接やり取り不要。</p>
+                            </div>
+                        </div>
+                        <div class="figubox-feature">
+                            <div class="figubox-feature-icon">💹</div>
+                            <div>
+                                <h4>鑑定済みで高値がつく</h4>
+                                <p>鑑定・グレーディング付きの出品は、未鑑定より平均20-30%高値で落札。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-lg" id="sellStartBtn">出品を始める →</button>
+                </div>
+                <div class="figubox-visual">
+                    <div class="figubox-3d">
+                        <div class="box-face box-front">
+                            <div class="box-logo">◆ FiguBox</div>
+                            <div class="box-size">Size M</div>
+                        </div>
+                        <div class="box-face box-right"></div>
+                        <div class="box-face box-top">
+                            <div class="box-label">着払い伝票付き</div>
+                        </div>
+                        <div class="box-inner">
+                            <div class="box-foam">緩衝材一体型</div>
+                        </div>
+                    </div>
+                    <div class="figubox-comparison">
+                        <div class="comparison-card old">
+                            <h4>従来の出品</h4>
+                            <ul>
+                                <li class="negative">❌ 緩衝材を購入・準備</li>
+                                <li class="negative">❌ 丁寧な梱包が必要</li>
+                                <li class="negative">❌ 配送業者の選定</li>
+                                <li class="negative">❌ 破損時のトラブル対応</li>
+                                <li class="negative">❌ 個人情報の公開</li>
+                            </ul>
+                            <div class="comparison-time">所要時間：30分〜1時間</div>
+                        </div>
+                        <div class="comparison-vs">VS</div>
+                        <div class="comparison-card new">
+                            <h4>FiguReal</h4>
+                            <ul>
+                                <li class="positive">✅ FiguBoxに入れるだけ</li>
+                                <li class="positive">✅ 梱包不要</li>
+                                <li class="positive">✅ 着払いでコンビニ持込</li>
+                                <li class="positive">✅ 全てFiguRealが対応</li>
+                                <li class="positive">✅ 匿名配送</li>
+                            </ul>
+                            <div class="comparison-time">所要時間：約5分</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section class="section pricing" id="pricing">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Pricing</span>
+                <h2 class="section-title">シンプルで<span class="gradient-text">透明な料金体系</span></h2>
+                <p class="section-subtitle">隠れた費用は一切なし。あなたに最適なプランをお選びください。</p>
+            </div>
+            <div class="pricing-toggle">
+                <span class="toggle-label active" data-role="seller">売り手向け</span>
+                <div class="toggle-switch" id="pricingToggle">
+                    <div class="toggle-slider"></div>
+                </div>
+                <span class="toggle-label" data-role="buyer">買い手向け</span>
+            </div>
+            <div class="pricing-cards" id="pricingCards">
+                <!-- Seller Pricing -->
+                <div class="pricing-panel active" data-pricing="seller">
+                    <div class="pricing-card">
+                        <div class="pricing-card-header">
+                            <h3>スタンダード</h3>
+                            <div class="pricing-amount">
+                                <span class="pricing-currency">¥</span>
+                                <span class="pricing-value">0</span>
+                                <span class="pricing-period">/ 月額</span>
+                            </div>
+                            <p class="pricing-desc">まずは気軽に始めたい方に</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><span class="feature-check">✓</span>取引手数料 8%</li>
+                            <li><span class="feature-check">✓</span>鑑定手数料 ¥500〜¥1,500</li>
+                            <li><span class="feature-check">✓</span>FiguBox無料配送</li>
+                            <li><span class="feature-check">✓</span>匿名配送対応</li>
+                            <li><span class="feature-check">✓</span>月10点まで出品</li>
+                            <li class="disabled"><span class="feature-x">−</span>鑑定優先レーン</li>
+                            <li class="disabled"><span class="feature-x">−</span>専用サポート</li>
+                        </ul>
+                        <button class="btn btn-outline pricing-btn">無料で始める</button>
+                    </div>
+                    <div class="pricing-card featured">
+                        <div class="pricing-badge">おすすめ</div>
+                        <div class="pricing-card-header">
+                            <h3>プレミアム</h3>
+                            <div class="pricing-amount">
+                                <span class="pricing-currency">¥</span>
+                                <span class="pricing-value">980</span>
+                                <span class="pricing-period">/ 月額</span>
+                            </div>
+                            <p class="pricing-desc">本格的に出品したい方に</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><span class="feature-check">✓</span>取引手数料 <strong>5%</strong></li>
+                            <li><span class="feature-check">✓</span>鑑定手数料 <strong>半額</strong></li>
+                            <li><span class="feature-check">✓</span>FiguBox無料配送</li>
+                            <li><span class="feature-check">✓</span>匿名配送対応</li>
+                            <li><span class="feature-check">✓</span>出品枠 <strong>無制限</strong></li>
+                            <li><span class="feature-check highlight">✓</span>鑑定優先レーン（1日）</li>
+                            <li><span class="feature-check highlight">✓</span>専用サポート</li>
+                        </ul>
+                        <button class="btn btn-primary pricing-btn">プレミアムを始める</button>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-card-header">
+                            <h3>ビジネス</h3>
+                            <div class="pricing-amount">
+                                <span class="pricing-currency">¥</span>
+                                <span class="pricing-value">4,980</span>
+                                <span class="pricing-period">/ 月額</span>
+                            </div>
+                            <p class="pricing-desc">ショップ・法人の方に</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><span class="feature-check">✓</span>取引手数料 <strong>3.5%</strong></li>
+                            <li><span class="feature-check">✓</span>鑑定手数料 <strong>70%オフ</strong></li>
+                            <li><span class="feature-check">✓</span>FiguBox大量配送</li>
+                            <li><span class="feature-check">✓</span>匿名配送対応</li>
+                            <li><span class="feature-check">✓</span>出品枠 <strong>無制限</strong></li>
+                            <li><span class="feature-check highlight">✓</span>鑑定最優先レーン（即日）</li>
+                            <li><span class="feature-check highlight">✓</span>API連携 + 専用サポート</li>
+                        </ul>
+                        <button class="btn btn-outline pricing-btn">お問い合わせ</button>
+                    </div>
+                </div>
+                <!-- Buyer Pricing -->
+                <div class="pricing-panel" data-pricing="buyer">
+                    <div class="pricing-card">
+                        <div class="pricing-card-header">
+                            <h3>無料会員</h3>
+                            <div class="pricing-amount">
+                                <span class="pricing-currency">¥</span>
+                                <span class="pricing-value">0</span>
+                                <span class="pricing-period">/ 月額</span>
+                            </div>
+                            <p class="pricing-desc">まずは購入してみたい方に</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><span class="feature-check">✓</span>100%本物保証</li>
+                            <li><span class="feature-check">✓</span>鑑定証明書付き</li>
+                            <li><span class="feature-check">✓</span>配送保険自動付帯</li>
+                            <li><span class="feature-check">✓</span>48時間異議申立て</li>
+                            <li class="disabled"><span class="feature-x">−</span>新着先行閲覧</li>
+                            <li class="disabled"><span class="feature-x">−</span>限定オークション</li>
+                        </ul>
+                        <button class="btn btn-outline pricing-btn">無料で始める</button>
+                    </div>
+                    <div class="pricing-card featured">
+                        <div class="pricing-badge">おすすめ</div>
+                        <div class="pricing-card-header">
+                            <h3>プレミアム</h3>
+                            <div class="pricing-amount">
+                                <span class="pricing-currency">¥</span>
+                                <span class="pricing-value">480</span>
+                                <span class="pricing-period">/ 月額</span>
+                            </div>
+                            <p class="pricing-desc">本格的なコレクターの方に</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><span class="feature-check">✓</span>100%本物保証</li>
+                            <li><span class="feature-check">✓</span>鑑定証明書付き</li>
+                            <li><span class="feature-check">✓</span>配送保険自動付帯</li>
+                            <li><span class="feature-check">✓</span>48時間異議申立て</li>
+                            <li><span class="feature-check highlight">✓</span>新着鑑定品 先行閲覧</li>
+                            <li><span class="feature-check highlight">✓</span>限定オークション参加</li>
+                        </ul>
+                        <button class="btn btn-primary pricing-btn">プレミアムで始める</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LIVE TRACKER ===== -->
+    <section class="section live-tracker" id="tracker">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Live Tracking</span>
+                <h2 class="section-title">リアルタイムで<span class="gradient-text">鑑定状況を追跡</span></h2>
+                <p class="section-subtitle">あなたの大切なフィギュアが今どこにあるか、常に把握できます。</p>
+            </div>
+            <div class="tracker-demo">
+                <div class="tracker-card">
+                    <div class="tracker-header">
+                        <div class="tracker-id">追跡番号: FR-2026-04821</div>
+                        <div class="tracker-status status-grading">鑑定中</div>
+                    </div>
+                    <div class="tracker-item-info">
+                        <div class="tracker-thumb placeholder-fig fig-1"></div>
+                        <div class="tracker-details">
+                            <h4>S.H.Figuarts 孫悟空 身勝手の極意</h4>
+                            <p>出品者: collector_tanaka ・ 落札価格: ¥12,500</p>
+                        </div>
+                    </div>
+                    <div class="tracker-timeline">
+                        <div class="timeline-step completed">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-label">出品</span>
+                                <span class="timeline-date">4/20 14:32</span>
+                            </div>
+                        </div>
+                        <div class="timeline-step completed">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-label">落札</span>
+                                <span class="timeline-date">4/22 21:15</span>
+                            </div>
+                        </div>
+                        <div class="timeline-step completed">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-label">鑑定センター到着</span>
+                                <span class="timeline-date">4/24 10:00</span>
+                            </div>
+                        </div>
+                        <div class="timeline-step active">
+                            <div class="timeline-dot">
+                                <div class="timeline-pulse"></div>
+                            </div>
+                            <div class="timeline-content">
+                                <span class="timeline-label">鑑定中（Stage 2/3）</span>
+                                <span class="timeline-date">4/25 09:30</span>
+                                <div class="timeline-progress">
+                                    <div class="progress-bar" style="width: 66%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-label">発送準備</span>
+                                <span class="timeline-date">—</span>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-label">配送中</span>
+                                <span class="timeline-date">—</span>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-label">お届け完了</span>
+                                <span class="timeline-date">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CERTIFICATE ===== -->
+    <section class="section certificate-section" id="certificate">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Certificate</span>
+                <h2 class="section-title">NFC付き<span class="gradient-text">鑑定証明書</span></h2>
+                <p class="section-subtitle">すべての鑑定済みアイテムに付属。スマートフォンをかざすだけで真贋を確認。</p>
+            </div>
+            <div class="cert-showcase">
+                <div class="cert-card-visual">
+                    <div class="cert-card-front">
+                        <div class="cert-card-logo">◆ FiguReal</div>
+                        <div class="cert-card-title">鑑定証明書</div>
+                        <div class="cert-card-divider"></div>
+                        <div class="cert-card-details">
+                            <div class="cert-row"><span>商品名</span><span>S.H.Figuarts 孫悟空</span></div>
+                            <div class="cert-row"><span>グレード</span><span class="cert-grade-ss">SS — Mint</span></div>
+                            <div class="cert-row"><span>鑑定日</span><span>2026.04.25</span></div>
+                            <div class="cert-row"><span>証明番号</span><span>FR-2026-04821</span></div>
+                        </div>
+                        <div class="cert-card-nfc">
+                            <div class="cert-nfc-icon">📡</div>
+                            <span>NFCタグ内蔵 — スマホで読取可能</span>
+                        </div>
+                        <div class="cert-card-qr">▓▓▓▓▓▓<br>▓░░░░▓<br>▓░▓▓░▓<br>▓░░░░▓<br>▓▓▓▓▓▓</div>
+                    </div>
+                </div>
+                <div class="cert-features">
+                    <div class="cert-feature"><span class="cert-feat-icon">📱</span><div><h4>スマホで即時確認</h4><p>NFCタグにスマートフォンをかざすだけで鑑定情報を確認。アプリ不要。</p></div></div>
+                    <div class="cert-feature"><span class="cert-feat-icon">🔗</span><div><h4>ブロックチェーン記録</h4><p>鑑定情報は分散台帳に記録。改ざん不可能な永久証明。</p></div></div>
+                    <div class="cert-feature"><span class="cert-feat-icon">🔄</span><div><h4>所有履歴の追跡</h4><p>過去の所有者・取引価格を透明に管理。来歴の証明に。</p></div></div>
+                    <div class="cert-feature"><span class="cert-feat-icon">🛡️</span><div><h4>偽造防止設計</h4><p>特殊印刷+NFCチップ+QRコードの三重セキュリティ。</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="section testimonials-section" id="testimonials">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Reviews</span>
+                <h2 class="section-title">ユーザーの<span class="gradient-text">声</span></h2>
+                <p class="section-subtitle">FiguRealを利用いただいたお客様からの評価</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">「今まで偽物を掴まされた経験が2回ありました。FiguRealに切り替えてからは100%本物が届くので、もう他のサイトには戻れません。」</p>
+                    <div class="testimonial-author"><div class="testimonial-avatar">T.K</div><div><div class="testimonial-name">田中 健一</div><div class="testimonial-role">コレクター歴8年</div></div></div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">「FiguBoxのおかげで出品がめちゃくちゃ楽になった。梱包に30分かけてた頃が嘘みたい。しかも鑑定済みだから高く売れる！」</p>
+                    <div class="testimonial-author"><div class="testimonial-avatar">S.M</div><div><div class="testimonial-name">佐藤 美咲</div><div class="testimonial-role">出品歴50件以上</div></div></div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">「グレーディングが明確で安心。実物を見なくても状態がわかるので、地方在住でも都内ショップと同じ感覚で買い物できます。」</p>
+                    <div class="testimonial-author"><div class="testimonial-avatar">Y.N</div><div><div class="testimonial-name">中村 陽介</div><div class="testimonial-role">フィギュア投資家</div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section faq-section" id="faq">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">FAQ</span>
+                <h2 class="section-title">よくある<span class="gradient-text">ご質問</span></h2>
+            </div>
+            <div class="faq-list" id="faqList">
+                <div class="faq-item">
+                    <button class="faq-question"><span>鑑定で偽物と判定された場合はどうなりますか？</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><p>取引は自動的にキャンセルされ、買い手には全額返金されます。商品は出品者に返送され、鑑定手数料は没収されます。悪質な場合はアカウント停止措置を取ります。</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>配送中にフィギュアが破損した場合は？</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><p>すべての取引に配送保険が自動付帯されています。万が一の破損時は全額補償いたします。プロ梱包により、これまで破損率は0.01%以下を維持しています。</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>鑑定にはどのくらい時間がかかりますか？</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><p>標準プランで約3営業日、プレミアムプランで1営業日、ビジネスプランでは即日対応です。繁忙期は若干遅延する場合があります。</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>FiguBoxはいつ届きますか？</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><p>出品確定後、通常1-2営業日で発送されます。サイズはS/M/Lの3種類から選択でき、費用は一切かかりません。</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>手数料の内訳を教えてください</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><p>取引手数料（落札価格の3.5-8%）+ 鑑定手数料（¥500〜¥3,000）です。FiguBox送料・配送料は無料です。プレミアム会員は手数料が大幅に割引されます。</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>どのようなフィギュアを出品できますか？</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><p>スケールフィギュア、ねんどろいど、figma、プライズフィギュア、METAL BUILD、超合金など、メーカー正規品のフィギュア全般が対象です。ガレージキット（版権品）も対応しています。</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="section cta-section">
+        <div class="section-container">
+            <div class="cta-card">
+                <div class="cta-bg-effects">
+                    <div class="cta-orb cta-orb-1"></div>
+                    <div class="cta-orb cta-orb-2"></div>
+                </div>
+                <div class="cta-content">
+                    <h2>フィギュア取引の新時代を、<br>一緒に始めませんか？</h2>
+                    <p>今なら初回鑑定手数料無料キャンペーン実施中。</p>
+                    <div class="cta-actions">
+                        <button class="btn btn-white btn-lg" id="ctaSignupBtn">無料で登録する</button>
+                        <button class="btn btn-ghost-white btn-lg">お問い合わせ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <span class="logo-icon">◆</span>
+                        <span class="logo-text">Figu<span class="logo-accent">Real</span></span>
+                    </a>
+                    <p>すべてのフィギュアに、本物の証明を。鑑定付きフィギュア専門オークションプラットフォーム。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>サービス</h4>
+                    <a href="#">オークション</a>
+                    <a href="#">出品する</a>
+                    <a href="#">鑑定について</a>
+                    <a href="#">FiguBox</a>
+                </div>
+                <div class="footer-links">
+                    <h4>サポート</h4>
+                    <a href="#">ヘルプセンター</a>
+                    <a href="#">配送について</a>
+                    <a href="#">返品・返金</a>
+                    <a href="#">お問い合わせ</a>
+                </div>
+                <div class="footer-links">
+                    <h4>会社情報</h4>
+                    <a href="#">運営会社</a>
+                    <a href="#">利用規約</a>
+                    <a href="#">プライバシーポリシー</a>
+                    <a href="#">特定商取引法</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 FiguReal Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== AUCTION MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="auctionModal">
+            <button class="modal-close" id="modalClose">×</button>
+            <div class="modal-content" id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div class="modal-overlay" id="authModalOverlay">
+        <div class="modal auth-modal">
+            <button class="modal-close" id="authModalClose">×</button>
+            <div class="modal-content">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-auth="login">ログイン</button>
+                    <button class="auth-tab" data-auth="signup">新規登録</button>
+                </div>
+                <div class="auth-panel active" data-auth-panel="login">
+                    <div class="auth-form">
+                        <div class="form-group"><label>メールアドレス</label><input type="email" class="form-input" placeholder="email@example.com"></div>
+                        <div class="form-group"><label>パスワード</label><input type="password" class="form-input" placeholder="••••••••"></div>
+                        <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center" id="loginSubmitBtn">ログイン</button>
+                        <div class="auth-divider"><span>または</span></div>
+                        <button class="btn btn-outline btn-lg auth-social"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z" fill="#34A853"/><path d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/></svg>Googleでログイン</button>
+                    </div>
+                </div>
+                <div class="auth-panel" data-auth-panel="signup">
+                    <div class="auth-form">
+                        <div class="form-group"><label>ユーザー名</label><input type="text" class="form-input" placeholder="your_username"></div>
+                        <div class="form-group"><label>メールアドレス</label><input type="email" class="form-input" placeholder="email@example.com"></div>
+                        <div class="form-group"><label>パスワード</label><input type="password" class="form-input" placeholder="8文字以上"></div>
+                        <div class="form-group"><label>アカウントタイプ</label><div class="account-type-selector"><button class="type-btn active" data-type="buyer">🛒 買い手</button><button class="type-btn" data-type="seller">📦 売り手</button><button class="type-btn" data-type="both">🔄 両方</button></div></div>
+                        <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center" id="signupSubmitBtn">無料で登録する</button>
+                        <p class="auth-terms">登録することで<a href="#">利用規約</a>と<a href="#">プライバシーポリシー</a>に同意します。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

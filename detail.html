@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品詳細 — FiguReal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar scrolled"><div class="nav-container"><a href="index.html" class="nav-logo"><span class="logo-icon">◆</span><span class="logo-text">Figu<span class="logo-accent">Real</span></span></a><div class="nav-links"><a href="index.html#auctions" class="nav-link">オークション</a><a href="sell.html" class="nav-link">出品する</a><a href="dashboard.html" class="nav-link">マイページ</a></div><div class="nav-actions"><button class="btn btn-ghost">ログイン</button><button class="btn btn-primary">無料登録</button></div></div></nav>
+
+    <main class="page-main">
+        <div class="page-container">
+            <a href="index.html#auctions" class="back-link">← オークション一覧に戻る</a>
+            <div class="detail-layout">
+                <!-- Left: Images -->
+                <div class="detail-images">
+                    <div class="detail-main-image" id="detailMainImage">
+                        <img src="images/fig-goku.png" alt="S.H.Figuarts 孫悟空" id="mainImg">
+                        <div class="detail-badge badge-verified">✓ 鑑定済み</div>
+                        <div class="detail-grade grade-ss">SS</div>
+                    </div>
+                    <div class="detail-thumbs">
+                        <div class="detail-thumb active"><img src="images/fig-goku.png" alt="正面"></div>
+                        <div class="detail-thumb"><img src="images/fig-goku.png" alt="側面" style="transform:scaleX(-1)"></div>
+                        <div class="detail-thumb"><img src="images/fig-goku.png" alt="背面" style="filter:brightness(0.9)"></div>
+                        <div class="detail-thumb"><img src="images/fig-goku.png" alt="パッケージ" style="filter:sepia(0.3)"></div>
+                    </div>
+                    <div class="detail-360-hint">🔄 360° ドラッグで回転（デモ）</div>
+                </div>
+                <!-- Right: Info -->
+                <div class="detail-info">
+                    <div class="detail-seller-bar">
+                        <div class="detail-seller"><div class="seller-avatar">CT</div><div><span class="seller-name">collector_tanaka</span><span class="seller-score">鑑定合格率 <strong>98%</strong></span></div></div>
+                        <button class="btn btn-ghost">フォロー</button>
+                    </div>
+                    <h1 class="detail-title">S.H.Figuarts 孫悟空 身勝手の極意</h1>
+                    <div class="detail-series">ドラゴンボール超 / BANDAI SPIRITS / 2024年発売</div>
+                    <div class="detail-grade-full">
+                        <div class="grade-badge-lg grade-ss">SS</div>
+                        <div><div class="grade-text-lg">Mint — 未開封・完品</div><div class="grade-note">専門鑑定士により真贋判定済み。未開封品、パッケージ完品。</div></div>
+                    </div>
+                    <div class="detail-price-section">
+                        <div class="detail-price-label">現在価格</div>
+                        <div class="detail-price">¥12,500</div>
+                        <div class="detail-price-meta"><span>23件の入札</span><span class="detail-countdown" id="detailCountdown">残り 2時間 45分 12秒</span></div>
+                    </div>
+                    <div class="detail-bid-section">
+                        <div class="detail-bid-form">
+                            <input type="text" class="form-input" id="detailBidInput" placeholder="¥13,000 以上で入札">
+                            <button class="btn btn-primary btn-lg" id="detailBidBtn">入札する</button>
+                        </div>
+                        <button class="btn btn-outline btn-lg" style="width:100%;justify-content:center;margin-top:12px">❤️ ウォッチリストに追加</button>
+                    </div>
+                    <div class="detail-guarantee">
+                        <div class="guarantee-item"><span>🛡️</span><span>100% 本物保証</span></div>
+                        <div class="guarantee-item"><span>📦</span><span>プロ梱包で発送</span></div>
+                        <div class="guarantee-item"><span>🔒</span><span>匿名配送</span></div>
+                        <div class="guarantee-item"><span>💰</span><span>全額返金保証</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs: Report / Bid History -->
+            <div class="detail-tabs">
+                <button class="detail-tab active" data-dtab="report">📋 鑑定レポート</button>
+                <button class="detail-tab" data-dtab="history">📊 入札履歴</button>
+                <button class="detail-tab" data-dtab="shipping">📦 配送情報</button>
+            </div>
+            <div class="detail-tab-panel active" data-dtab-panel="report">
+                <div class="report-grid">
+                    <div class="report-card"><div class="report-header"><span>🤖</span><span>AI鑑定</span><span class="report-pass">PASS</span></div><div class="report-body"><div class="report-row"><span>造形パターン</span><span class="report-ok">一致 ✓</span></div><div class="report-row"><span>塗装品質</span><span class="report-ok">98.5/100 ✓</span></div><div class="report-row"><span>素材分析</span><span class="report-ok">ABS+PVC ✓</span></div></div></div>
+                    <div class="report-card"><div class="report-header"><span>👨‍🔬</span><span>専門家鑑定</span><span class="report-pass">PASS</span></div><div class="report-body"><div class="report-row"><span>素材・重量</span><span class="report-ok">正規品と一致 ✓</span></div><div class="report-row"><span>刻印・ロット番号</span><span class="report-ok">LOT-2024-G1892 ✓</span></div><div class="report-row"><span>パッケージ</span><span class="report-ok">正規品 ✓</span></div><div class="report-row"><span>塗装品質</span><span class="report-ok">高品質 ✓</span></div><div class="report-row"><span>付属品</span><span class="report-ok">全数確認 ✓</span></div></div></div>
+                    <div class="report-card"><div class="report-header"><span>📊</span><span>グレーディング</span><span class="report-grade">SS</span></div><div class="report-body"><div class="report-row"><span>外装</span><span>未開封</span></div><div class="report-row"><span>パッケージ状態</span><span>完品・美品</span></div><div class="report-row"><span>付属品</span><span>全数あり</span></div><div class="report-row"><span>経年劣化</span><span>なし</span></div><div class="report-row total"><span>総合グレード</span><span class="report-grade-text">SS — Mint</span></div></div></div>
+                </div>
+            </div>
+            <div class="detail-tab-panel" data-dtab-panel="history">
+                <table class="bid-history-table">
+                    <thead><tr><th>入札者</th><th>金額</th><th>日時</th></tr></thead>
+                    <tbody>
+                        <tr><td>figure_master_99</td><td>¥12,500</td><td>4/25 23:42</td></tr>
+                        <tr><td>goku_collector</td><td>¥12,000</td><td>4/25 21:15</td></tr>
+                        <tr><td>anime_shop_k</td><td>¥11,500</td><td>4/25 18:30</td></tr>
+                        <tr><td>figure_master_99</td><td>¥11,000</td><td>4/25 14:22</td></tr>
+                        <tr><td>dbz_fan</td><td>¥10,000</td><td>4/24 22:11</td></tr>
+                        <tr><td>goku_collector</td><td>¥9,500</td><td>4/24 19:05</td></tr>
+                        <tr><td>hobby_tokyo</td><td>¥8,000</td><td>4/24 15:30</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="detail-tab-panel" data-dtab-panel="shipping">
+                <div class="shipping-info"><div class="shipping-item"><h4>📦 配送方法</h4><p>FiguReal鑑定センターからヤマト運輸で配送。追跡番号付き。</p></div><div class="shipping-item"><h4>🔒 匿名配送</h4><p>売り手・買い手の個人情報は互いに非公開。安心してお取引いただけます。</p></div><div class="shipping-item"><h4>🛡️ 配送保険</h4><p>全取引に配送保険が自動付帯。万が一の破損時は全額補償。</p></div><div class="shipping-item"><h4>📅 お届け目安</h4><p>鑑定完了後1-2営業日で発送。発送から1-3日でお届け。</p></div></div>
+            </div>
+        </div>
+    </main>
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="app.js"></script>
+</body>
+</html>
